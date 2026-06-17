@@ -6,6 +6,16 @@ const Button = (props) => {
   )
 }
 
+const Anecdote = ({title, anecdote, votes}) => {
+  return (
+    <div>
+      <h1>{title}</h1>
+      <p>{anecdote}</p>
+      <p>has {votes} votes</p>
+    </div>
+  )
+}
+
 const App = () => {
   const anecdotes = [
     'If it hurts, do it more often.',
@@ -21,15 +31,16 @@ const App = () => {
   const [selected, setSelected] = useState(0)
   const [votes, setVotes] = useState(Object.fromEntries(anecdotes.map(anecdote => [anecdote, 0])))
   const selectedAnecdote = anecdotes[selected];
+  const mostVotedAnecdote = Object.keys(votes).sort((a, b) => votes[b] - votes[a])[0];
   const randomIndex = () => Math.floor(Math.random() * anecdotes.length)
   const handleVote = () => setVotes({ ...votes, [selectedAnecdote]: votes[selectedAnecdote] + 1 })
 
   return (
     <div>
-      <p>{selectedAnecdote}</p>
-      <p>has {votes[selectedAnecdote]} votes</p>
+      <Anecdote title="Anecdote of the day" anecdote={selectedAnecdote} votes={votes[selectedAnecdote]} />
       <Button text="Vote" onClick={handleVote} />
       <Button text="Next" onClick={() => setSelected(randomIndex())} />
+      <Anecdote title="Anecdote with most votes" anecdote={mostVotedAnecdote} votes={votes[mostVotedAnecdote]} />
     </div>
   )
 }
