@@ -6,6 +6,12 @@ const Button = (props) => {
   )
 }
 
+const StatisticLine = ({text, value}) => {
+  return (
+    <p>{text}: {value}{text === 'Positive' ? ' %' : ''}</p>
+  )
+}
+
 const Statistics = ({good, neutral, bad, all, average, positive}) => {
   if (all === 0) {
     return (
@@ -14,15 +20,15 @@ const Statistics = ({good, neutral, bad, all, average, positive}) => {
       </div>
     )
   }
-  
+
   return (
     <div>
-      <p>Good: {good}</p>
-      <p>Neutral: {neutral}</p>
-      <p>Bad: {bad}</p>
-      <p>All: {all}</p>
-      <p>Average: {average}</p>
-      <p>Positive: {positive} %</p>
+      <StatisticLine text="Good" value={good} />
+      <StatisticLine text="Neutral" value={neutral} />
+      <StatisticLine text="Bad" value={bad} />
+      <StatisticLine text="All" value={all} />
+      <StatisticLine text="Average" value={average} />
+      <StatisticLine text="Positive" value={positive} />
     </div>
   )
 }
