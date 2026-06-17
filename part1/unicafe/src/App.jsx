@@ -7,6 +7,14 @@ const Button = (props) => {
 }
 
 const Statistics = ({good, neutral, bad, all, average, positive}) => {
+  if (all === 0) {
+    return (
+      <div>
+        <p>No feedback given</p>
+      </div>
+    )
+  }
+  
   return (
     <div>
       <p>Good: {good}</p>
