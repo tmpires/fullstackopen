@@ -19,11 +19,16 @@ const App = () => {
   ]
    
   const [selected, setSelected] = useState(0)
+  const [votes, setVotes] = useState(Object.fromEntries(anecdotes.map(anecdote => [anecdote, 0])))
+  const selectedAnecdote = anecdotes[selected];
   const randomIndex = () => Math.floor(Math.random() * anecdotes.length)
+  const handleVote = () => setVotes({ ...votes, [selectedAnecdote]: votes[selectedAnecdote] + 1 })
 
   return (
     <div>
-      <p>{anecdotes[selected]}</p>
+      <p>{selectedAnecdote}</p>
+      <p>has {votes[selectedAnecdote]} votes</p>
+      <Button text="Vote" onClick={handleVote} />
       <Button text="Next" onClick={() => setSelected(randomIndex())} />
     </div>
   )
