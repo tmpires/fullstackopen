@@ -6,6 +6,19 @@ const Button = (props) => {
   )
 }
 
+const Statistics = ({good, neutral, bad, all, average, positive}) => {
+  return (
+    <div>
+      <p>Good: {good}</p>
+      <p>Neutral: {neutral}</p>
+      <p>Bad: {bad}</p>
+      <p>All: {all}</p>
+      <p>Average: {average}</p>
+      <p>Positive: {positive} %</p>
+    </div>
+  )
+}
+
 const App = () => {
   const [good, setGood] = useState(0)
   const [neutral, setNeutral] = useState(0)
@@ -20,13 +33,7 @@ const App = () => {
       <Button text="Good" onClick={() => setGood(good + 1)} />
       <Button text="Neutral" onClick={() => setNeutral(neutral + 1)} />
       <Button text="Bad" onClick={() => setBad(bad + 1)} />
-      <h1>Statistics</h1>
-      <p>Good: {good}</p>
-      <p>Neutral: {neutral}</p>
-      <p>Bad: {bad}</p>
-      <p>All: {all}</p>
-      <p>Average: {average}</p>
-      <p>Positive: {positive} %</p>
+      <Statistics good={good} neutral={neutral} bad={bad} all={all} average={average} positive={positive} />
     </div>
   )
 }
